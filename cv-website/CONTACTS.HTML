@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts | Kefa Momanyi CV</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: red;
+      color: #193042;
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px;
+      background: white;
+    }
+    nav a { color: #176b87; }
+    main { max-width: 900px; margin: 25px auto; }
+    .card {
+      margin: 20px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+    }
+    form { display: grid; gap: 8px; max-width: 500px; }
+    input, textarea { padding: 10px; font: inherit; }
+    textarea { min-height: 120px; resize: vertical; }
+    .error { color: #a40000; font-weight: bold; }
+    .button, button {
+      display: inline-block;
+      width: fit-content;
+      margin: 8px 8px 8px 0;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: #176b87;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      font: inherit;
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="HOME.HTML">1. Home</a>
+    <a href="PRESONAL%20EXPERIENCE.HTML">2. Personal Experience</a>
+    <a href="HOBBIES.HTML">3. Hobbies</a>
+    <a href="CONTACTS.HTML" aria-current="page">4. Contacts</a>
+  </nav>
+
+  <main>
+    <h1>Contacts</h1>
+
+    <section class="card">
+      <h2>Contact Details</h2>
+      <ul>
+        <li>Email: <a href="mailto:kefamomanyi85@gmail.com">kefamomanyi85@gmail.com</a></li>
+        <li>Phone: 0794925708</li>
+        <li>Location: Kisii, Kenya</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Send Me a Message</h2>
+      <form onsubmit="return validateForm();" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="text" inputmode="email">
+
+        <label for="subject">Subject</label>
+        <input id="subject" name="subject" type="text">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message"></textarea>
+
+        <p id="errorMsg" class="error" role="alert" aria-live="polite"></p>
+        <button type="submit">Submit Message</button>
+        <button type="reset">Clear Form</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Demo Security Form</h2>
+      <p>This sample form does not send or save information. Do not enter a real password.</p>
+      <form onsubmit="event.preventDefault(); alert('Demo only. No information was sent or saved.');">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </form>
+    </section>
+
+    <p>
+      <a class="button" href="HOBBIES.HTML">← Hobbies</a>
+      <a class="button" href="HOME.HTML">Back to Home ↑</a>
+    </p>
+  </main>
+
+  <script>
+    function validateForm() {
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var subject = document.getElementById("subject").value.trim();
+      var message = document.getElementById("message").value.trim();
+      var error = document.getElementById("errorMsg");
+
+      error.textContent = "";
+
+      if (name === "") {
+        error.textContent = "Please enter your name.";
+        document.getElementById("name").focus();
+        return false;
+      }
+
+      if (email === "" || email.indexOf("@") === -1) {
+        error.textContent = "Please enter a valid email address.";
+        document.getElementById("email").focus();
+        return false;
+      }
+
+      if (subject === "") {
+        error.textContent = "Please enter a message subject.";
+        document.getElementById("subject").focus();
+        return false;
+      }
+
+      if (message === "") {
+        error.textContent = "Please enter your message.";
+        document.getElementById("message").focus();
+        return false;
+      }
+
+      alert("Thank you, " + name + ". The form passed validation, but this CV demo does not send messages.");
+      return false;
+    }
+  </script>
+</body>
+</html>
